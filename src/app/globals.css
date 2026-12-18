@@ -1,0 +1,420 @@
+@import "tailwindcss";
+
+@theme {
+  /* Cafe Corner — Café Poster palette: warm paper, heavy ink, bright colour blocks */
+  --color-cream: #fff4dd;
+  --color-paper: #fffbf2;
+  --color-sand: #ffe3a6;
+  --color-sand-deep: #ffd06b;
+
+  --color-ink: #1e120b;
+  --color-espresso: #1e120b;
+  --color-roast: #3a2115;
+
+  --color-tomato: #e8452c;
+  --color-tomato-deep: #b42f1c;
+  --color-marigold: #f8a81a;
+  --color-marigold-deep: #b96a00;
+  --color-pistachio: #c2db63;
+  --color-pistachio-deep: #5d7a1e;
+  --color-pink: #f36d8e;
+  --color-pink-deep: #c43a62;
+
+  /* Legacy names kept as friendly aliases of the new palette */
+  --color-copper: #f8a81a;
+  --color-copper-deep: #b96a00;
+  --color-latte: #ffd98a;
+  --color-sage: #c2db63;
+  --color-sage-deep: #5d7a1e;
+  --color-terracotta: #e8452c;
+  --color-mint: #c8efe2;
+  --color-teal: #0f7772;
+  --color-teal-deep: #094b48;
+  --color-wa: #25d366;
+  --color-wa-deep: #128c4a;
+
+  --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Hard offset poster shadows */
+  --shadow-pop-sm: 4px 4px 0 0 #1e120b;
+  --shadow-pop: 6px 6px 0 0 #1e120b;
+  --shadow-pop-lg: 10px 10px 0 0 #1e120b;
+  --shadow-pop-tomato: 6px 6px 0 0 #e8452c;
+  --shadow-pop-marigold: 6px 6px 0 0 #f8a81a;
+  --shadow-pop-pistachio: 6px 6px 0 0 #c2db63;
+  --shadow-pop-pink: 6px 6px 0 0 #f36d8e;
+  --shadow-pop-teal: 6px 6px 0 0 #0f7772;
+  --shadow-pop-cream: 6px 6px 0 0 #fff4dd;
+
+  /* Kept for any older utility references */
+  --shadow-soft: 10px 10px 0 0 #1e120b;
+  --shadow-card: 4px 4px 0 0 #1e120b;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01" on;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: var(--color-marigold);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-tomato);
+    outline-offset: 3px;
+    border-radius: 8px;
+  }
+
+  /* Clearance for in-page anchors under the fixed 72px header (native + Lenis). */
+  section[id],
+  div[id] {
+    scroll-margin-top: 84px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+/* ---------- Lenis smooth scroll ---------- */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+/* ---------- Print-grain overlay (kept light so colour blocks stay vivid) ---------- */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+}
+
+/* ---------- Scrollbar (bold, warm) ---------- */
+@media (min-width: 768px) {
+  html {
+    scrollbar-color: var(--color-tomato) var(--color-cream);
+    scrollbar-width: thin;
+  }
+}
+
+/* ---------- Halftone dot patterns ---------- */
+.bg-dots {
+  background-image: radial-gradient(rgb(30 18 11 / 0.16) 1.3px, transparent 1.3px);
+  background-size: 18px 18px;
+}
+.bg-dots-soft {
+  background-image: radial-gradient(rgb(30 18 11 / 0.09) 1.2px, transparent 1.2px);
+  background-size: 20px 20px;
+}
+.bg-dots-light {
+  background-image: radial-gradient(rgb(255 244 221 / 0.22) 1.3px, transparent 1.3px);
+  background-size: 18px 18px;
+}
+.bg-dots-marigold {
+  background-image: radial-gradient(rgb(248 168 26 / 0.45) 1.4px, transparent 1.4px);
+  background-size: 18px 18px;
+}
+
+/* ---------- Fills inside decorative poster shapes (dots / stripes / rings + sticker content) ---------- */
+.shape-fill-ink {
+  --shape-fill: rgb(30 18 11 / 0.3);
+}
+.shape-fill-cream {
+  --shape-fill: rgb(255 244 221 / 0.34);
+}
+.fill-dots {
+  background-image: radial-gradient(var(--shape-fill, rgb(30 18 11 / 0.3)) 1.7px, transparent 1.8px);
+  background-size: 14px 14px;
+}
+.fill-stripes {
+  background-image: repeating-linear-gradient(
+    135deg,
+    var(--shape-fill, rgb(30 18 11 / 0.3)) 0 2.5px,
+    transparent 2.5px 13px
+  );
+}
+.fill-rings {
+  background-image: repeating-radial-gradient(
+    circle at 50% 50%,
+    transparent 0 16px,
+    var(--shape-fill, rgb(30 18 11 / 0.3)) 16px 18.5px
+  );
+}
+
+/* ---------- Marquee ribbon ---------- */
+@keyframes marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee {
+  overflow: hidden;
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee var(--marquee-duration, 42s) linear infinite;
+  will-change: transform;
+}
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none !important;
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 0.5rem;
+    white-space: normal;
+    will-change: auto;
+  }
+  .marquee-dup {
+    display: none;
+  }
+}
+
+/* ---------- Slow Ken Burns for the hero ---------- */
+@keyframes kenburns {
+  0% {
+    transform: scale(1.05) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.14) translate3d(-1.5%, -1.1%, 0);
+  }
+}
+.animate-kenburns {
+  animation: kenburns 24s ease-in-out infinite alternate;
+}
+
+/* ---------- Rotating / floating poster accents ---------- */
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.animate-spin-slow {
+  animation: spin-slow 22s linear infinite;
+}
+
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--float-rotate, 0deg));
+  }
+  50% {
+    transform: translateY(-10px) rotate(var(--float-rotate, 0deg));
+  }
+}
+.animate-float-slow {
+  animation: float-slow 6s ease-in-out infinite;
+}
+
+@keyframes wobble {
+  0%,
+  100% {
+    transform: rotate(var(--wobble-from, -4deg));
+  }
+  50% {
+    transform: rotate(var(--wobble-to, 4deg));
+  }
+}
+.animate-wobble {
+  animation: wobble 3.8s ease-in-out infinite;
+}
+
+/* ---------- Steam wisps ---------- */
+@keyframes steam {
+  0% {
+    transform: translateY(5px) scaleX(0.9);
+    opacity: 0;
+  }
+  35% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(-12px) scaleX(1.1);
+    opacity: 0;
+  }
+}
+.steam {
+  animation: steam 2.4s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+.steam-2 {
+  animation-delay: 0.5s;
+}
+.steam-3 {
+  animation-delay: 1s;
+}
+
+/* ---------- Soft pulsing dot for the live open status ---------- */
+@keyframes softping {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  80%,
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+.ping-dot {
+  animation: softping 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-kenburns,
+  .animate-spin-slow,
+  .animate-float-slow,
+  .animate-wobble,
+  .steam,
+  .ping-dot {
+    animation: none !important;
+  }
+}
+
+/* ---------- Utility helpers ---------- */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Chunky button / card press feel: lifts on hover, presses down on click. */
+.press {
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 220ms ease,
+    color 220ms ease,
+    border-color 220ms ease;
+}
+.press:hover {
+  transform: translate(-2px, -2px);
+}
+.press:active {
+  transform: translate(2px, 2px);
+}
+
+/* Outlined display words */
+.text-stroke-cream {
+  -webkit-text-stroke: 2px #fff4dd;
+  color: transparent;
+}
+.text-stroke-ink {
+  -webkit-text-stroke: 2px #1e120b;
+  color: transparent;
+}
+.text-stroke-marigold {
+  -webkit-text-stroke: 2px #f8a81a;
+  color: transparent;
+}
+
+/* Hard text shadows for display type on photos / colour blocks */
+.text-shadow-pop {
+  text-shadow: 4px 4px 0 #1e120b;
+}
+.text-shadow-pop-sm {
+  text-shadow: 2px 2px 0 #1e120b;
+}
+.text-shadow-tomato {
+  text-shadow: 4px 4px 0 #e8452c;
+}
+.text-shadow-marigold {
+  text-shadow: 4px 4px 0 #f8a81a;
+}
+.text-shadow-cream {
+  text-shadow: 4px 4px 0 #fff4dd;
+}
+
+/* Marker-pen highlight behind key phrases */
+.marker-marigold {
+  background-image: linear-gradient(transparent 58%, var(--color-marigold) 58%, var(--color-marigold) 92%, transparent 92%);
+  padding-inline: 0.08em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.marker-pistachio {
+  background-image: linear-gradient(transparent 58%, var(--color-pistachio) 58%, var(--color-pistachio) 92%, transparent 92%);
+  padding-inline: 0.08em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.marker-cream {
+  background-image: linear-gradient(transparent 58%, var(--color-cream) 58%, var(--color-cream) 92%, transparent 92%);
+  padding-inline: 0.08em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* Lightly tinted paper sections */
+.paper-texture {
+  background-image:
+    radial-gradient(rgb(30 18 11 / 0.07) 1.2px, transparent 1.2px),
+    radial-gradient(circle at 90% 0%, rgb(248 168 26 / 0.2), transparent 46%),
+    radial-gradient(circle at 0% 100%, rgb(15 119 114 / 0.1), transparent 42%);
+  background-size:
+    20px 20px,
+    100% 100%,
+    100% 100%;
+}
+
+/* Rich, warm grade applied on top of every content photo */
+.photo-rich {
+  filter: saturate(1.18) contrast(1.06) brightness(1.03);
+}
+
+/* Hand-drawn underline accent (kept for small details) */
+.underline-draw {
+  position: relative;
+  display: inline-block;
+}
+.underline-draw::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.12em;
+  height: 0.32em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cpath d='M3 9.5C40 3.5 90 2.5 130 5.5c25 1.8 45 3.4 67 1' fill='none' stroke='%23f8a81a' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+  pointer-events: none;
+}
